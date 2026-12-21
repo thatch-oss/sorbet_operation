@@ -175,7 +175,7 @@ class BigDecimal < ::Numeric
   #
   # Result has at least prec significant digits.
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal.rb:262
+  # pkg:gem/bigdecimal#lib/bigdecimal.rb:275
   def sqrt(prec); end
 
   # pkg:gem/bigdecimal#lib/bigdecimal.rb:10
@@ -233,7 +233,7 @@ end
 module BigDecimal::Internal
   class << self
     # Coerce x to BigDecimal with the specified precision.
-    # TODO: some methods (example: BigMath.exp) require more precision than specified to coerce.
+    # TODO: some methods (example: BigMath.log) require more precision than specified to coerce.
     #
     # pkg:gem/bigdecimal#lib/bigdecimal.rb:21
     def coerce_to_bigdecimal(x, prec, method_name); end
@@ -327,11 +327,11 @@ BigDecimal::VERSION = T.let(T.unsafe(nil), String)
 #   a = BigDecimal((PI(49)/2).to_s)
 #   puts sin(a,100) # => 0.9999999999...9999999986e0
 #
-# pkg:gem/bigdecimal#lib/bigdecimal.rb:288
+# pkg:gem/bigdecimal#lib/bigdecimal.rb:301
 module BigMath
   private
 
-  # pkg:gem/bigdecimal#lib/bigdecimal.rb:336
+  # pkg:gem/bigdecimal#lib/bigdecimal.rb:356
   def _exp_binary_splitting(x, prec); end
 
   # call-seq:
@@ -344,7 +344,7 @@ module BigMath
   #
   # If +decimal+ is NaN, returns NaN.
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal.rb:356
+  # pkg:gem/bigdecimal#lib/bigdecimal.rb:376
   def exp(x, prec); end
 
   # call-seq:
@@ -359,7 +359,7 @@ module BigMath
   #
   # If +decimal+ is NaN, returns NaN.
   #
-  # pkg:gem/bigdecimal#lib/bigdecimal.rb:303
+  # pkg:gem/bigdecimal#lib/bigdecimal.rb:316
   def log(x, prec); end
 
   class << self
@@ -373,7 +373,7 @@ module BigMath
     #
     # If +decimal+ is NaN, returns NaN.
     #
-    # pkg:gem/bigdecimal#lib/bigdecimal.rb:356
+    # pkg:gem/bigdecimal#lib/bigdecimal.rb:376
     def exp(x, prec); end
 
     # call-seq:
@@ -388,12 +388,12 @@ module BigMath
     #
     # If +decimal+ is NaN, returns NaN.
     #
-    # pkg:gem/bigdecimal#lib/bigdecimal.rb:303
+    # pkg:gem/bigdecimal#lib/bigdecimal.rb:316
     def log(x, prec); end
 
     private
 
-    # pkg:gem/bigdecimal#lib/bigdecimal.rb:336
+    # pkg:gem/bigdecimal#lib/bigdecimal.rb:356
     def _exp_binary_splitting(x, prec); end
   end
 end
